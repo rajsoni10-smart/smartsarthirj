@@ -21,9 +21,9 @@ STUDENTS_TAB = "Students"
 COOLDOWN_SECONDS = int(os.getenv("COOLDOWN_SECONDS", "30"))
 IST = ZoneInfo("Asia/Kolkata")
 
-TWILIO_SID = os.getenv("TWILIO_ACCOUNT_SID", "AC4d8830807fac0bb2e82d60e9b72ba0a1")
-TWILIO_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "f0b2e4542a7d607e907d69499ce4741c")
-TWILIO_FROM = os.getenv("TWILIO_FROM_NUMBER", "+16562511898")
+TWILIO_SID = os.getenv("TWILIO_ACCOUNT_SID", "AC4d8830807fac0bb2e82d60e9b72ba0a1").strip()
+TWILIO_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "f0b2e4542a7d607e907d69499ce4741c").strip()
+TWILIO_FROM = os.getenv("TWILIO_FROM", "+16562511898").strip()
 
 # Google Sheets Auth
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
