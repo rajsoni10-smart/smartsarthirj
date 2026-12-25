@@ -21,9 +21,9 @@ STUDENTS_TAB = "Students"
 COOLDOWN_SECONDS = int(os.getenv("COOLDOWN_SECONDS", "30"))
 IST = ZoneInfo("Asia/Kolkata")
 
-TWILIO_SID = os.getenv("AC4d8830807fac0bb2e82d60e9b72ba0a1", "")
-TWILIO_TOKEN = os.getenv("828ee4b3f09a6671e41f67b7d4bb7dca", "")
-TWILIO_FROM = os.getenv("+16562511898", "")
+TWILIO_SID = os.getenv("TWILIO_ACCOUNT_SID", "AC4d8830807fac0bb2e82d60e9b72ba0a1")
+TWILIO_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "f0b2e4542a7d607e907d69499ce4741c")
+TWILIO_FROM = os.getenv("TWILIO_FROM_NUMBER", "+16562511898")
 
 # Google Sheets Auth
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
@@ -106,7 +106,7 @@ def send_sms(student: dict, gate: str, date_str: str, time_str: str) -> str:
         return "No Phone"
 
     body = (
-        f"Smart Sarthi system update: {student['name']} ({student['student_class']}) "
+        f"Raksha Kavach Alert: {student['name']} ({student['student_class']}) "
         f"marked Present at {gate} on {date_str} at {time_str}."
     )
     try:
