@@ -34,7 +34,9 @@ att_sheet = sh.worksheet(ATTENDANCE_TAB)
 stu_sheet = sh.worksheet(STUDENTS_TAB)
 
 # Twilio Client
-twilio_client = Client(TWILIO_SID, TWILIO_TOKEN) if (TWILIO_SID and TWILIO_TOKEN) else None
+TWILIO_SID = os.getenv("TWILIO_ACCOUNT_SID", "").strip()
+TWILIO_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "").strip()
+TWILIO_FROM = os.getenv("TWILIO_FROM", "").strip()
 
 # Simple in-memory trackers
 last_scan_times = {}
