@@ -14,6 +14,8 @@ load_dotenv()
 
 app = Flask(__name__)
 
+import json
+
 # ---------------- CONFIG ----------------
 SPREADSHEET_ID = os.getenv("SPREADSHEET_ID", "142VJwXQhFM_SYIHgP2b449jKNOtzOCuYmcq7tKP4fJA")
 ATTENDANCE_TAB = "Attendance"
@@ -25,18 +27,21 @@ TWILIO_SID = os.getenv("TWILIO_ACCOUNT_SID", "AC4d8830807fac0bb2e82d60e9b72ba0a1
 TWILIO_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "c1050e1682d961616d14b63bb8ed7e97").strip()
 TWILIO_FROM = os.getenv("TWILIO_FROM", "+16562511898").strip()
 
-# Google Sheets Auth
+# Google Sheets Auth (supports local file OR JSON env var)
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
-creds = Credentials.from_service_account_file("credentials.json", scopes=SCOPES)
+creds_json = os.getenv("GOOGLE_CREDENTIALS_JSON", "").strip()
+if creds_json:
+    creds = Credentials.from_service_account_info(json.loads(creds_json), scopes=SCOPES)
+else:
+    creds = Credentials.from_service_account_file("credentials.json", scopes=SCOPES)
+
 gc = gspread.authorize(creds)
 sh = gc.open_by_key(SPREADSHEET_ID)
 att_sheet = sh.worksheet(ATTENDANCE_TAB)
 stu_sheet = sh.worksheet(STUDENTS_TAB)
 
-# Twilio Client
-TWILIO_SID = os.getenv("TWILIO_ACCOUNT_SID", "").strip()
-TWILIO_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "").strip()
-TWILIO_FROM = os.getenv("TWILIO_FROM", "").strip()
+# Twilio Client (only initialize if credentials exist)
+twilio_client = Client(TWILIO_SID, TWILIO_TOKEN) if (TWILIO_SID and TWILIO_TOKEN) else None
 
 # Simple in-memory trackers
 last_scan_times = {}
